@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Aadi Patel</title>
+<meta name="description" content="One-page resume of Aadi Patel, mechanical and robotics engineer.">
+<meta property="og:title" content="Resume — Aadi Patel">
+<meta property="og:description" content="One-page resume of Aadi Patel, mechanical and robotics engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="index.html">AADI PATEL</a>
+<ul><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="resume.html" aria-current="page">Resume</a></li><li><a href="#contact">Contact</a></li><li><a class="btn btn-mono" href="assets/Resume_AadiPatel.pdf" download>DOWNLOAD RESUME</a></li></ul>
+</nav>
+</header>
+<main id="main">
+
+<div class="crumb">Resume</div>
+<div class="cs-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<div><div class="label">// Resume</div><h1>One page, everything that matters.</h1></div>
+<div class="btns"><a class="btn btn-solid" href="assets/Resume_AadiPatel.pdf" download>Download PDF</a></div>
+</div>
+<article class="resume-doc" aria-label="Resume of Aadi Patel">
+<h1>Aadi Patel</h1>
+<p class="contact"><a href="mailto:aadip@andrew.cmu.edu">aadip@andrew.cmu.edu</a> | Pittsburgh, PA | <a href="https://www.linkedin.com/in/aadi-patel-cmu/">linkedin.com/in/aadi-patel-cmu</a></p>
+
+<h2>EDUCATION</h2>
+<h3><span>Carnegie Mellon University (Pittsburgh, PA)</span><span>May 2027</span></h3>
+<div class="sub"><span><b>M.S. Mechanical Engineering (Research)</b></span><span>GPA: 3.75/4.0</span></div>
+<p>Coursework: Advanced Control, Optimal Control &amp; Reinforcement Learning, Mechatronic Design</p>
+<h3 style="margin-top:10px"><span>Virginia Tech (Blacksburg, VA)</span><span>May 2025</span></h3>
+<div class="sub"><span><b>B.S. Aerospace Engineering, Cum Laude</b></span><span>GPA: 3.6/4.0</span></div>
+<p>Minor in Computer Science; Coursework: System Dynamics and Control, Aerospace Structures</p>
+
+<h2>SKILLS</h2>
+<p><b>Mechanical Design:</b> SolidWorks, Inventor, Fusion 360, Onshape, CATIA, FEA, Tolerance Stack-Up, DFMA, DFAM</p>
+<p><b>Mechatronics:</b> Arduino, IR Sensors, LiDAR, Rotary Encoders, Servos, Stepper Motors, Soldering, FDM 3D Printing</p>
+<p><b>Controls &amp; Software:</b> Python, C/C++, MATLAB, PID Control, MPC, Deep RL (PPO), Isaac Lab, MuJoCo</p>
+<p><b>Leadership:</b> Team Leadership, Design Reviews, Technical Writing, Technical Presentations, Project Management</p>
+
+<h2>EXPERIENCE</h2>
+<h3><span>Mechanical Engineering Intern &amp; Design Lead</span><span>May 2026 – Aug 2026</span></h3>
+<div class="sub"><span>Cornell Systems Engineering Lab</span><span>Ithaca, NY</span></div>
+<ul><li>Led the redesign of the XRP robot (used in 190+ countries) into a chassis-less modular system natively compatible with LEGO Technic, taking it from concept through design iteration to tested prototype kits</li><li>Designed about 15 3D-printed housings, mounts, and adapters in SolidWorks and Inventor with set tolerances</li><li>Found the root cause of motor torque loss (housing pinching) and implemented a corrective 3-part motor housing</li><li>Added a mechanical stopper to the servo casing to prevent over-rotation damage to the internal servo gears</li><li>Applied DFAM and cut print time from 16.5 h per chassis to 1–4 h per housing, enabling single-part repairs</li><li>Built a print farm producing 12 kits, then supported a week-long test by 100+ engineers with 1 mechanical issue</li><li>Presented to the Smithsonian, U.S. Congress Robotics Committee, Intel, Disney, and DEKA CEO Dean Kamen</li></ul>
+<h3><span>Research Assistant</span><span>Aug 2025 – Present</span></h3>
+<div class="sub"><span>Komatsu Ltd – CERLAB, Carnegie Mellon University</span><span>Pittsburgh, PA</span></div>
+<ul><li>Overhauled and unified wheel-loader bucket-arm control to track trajectories with tuned closed-loop PID feedback</li><li>Formulated 5 custom observation features and a Python contact-sensor grid in Isaac Lab to shape rewards for PPO and other deep reinforcement learning agents trained in Stable-Baselines3 for robotic excavation</li><li>Cut peak simulated wrist tracking error by 36% (22.3° to 14.3°) by coordinating position and velocity commands</li><li>Built an Isaac Lab dumping testbed with a 16-cell force grid, achieving 3/3 full releases and 0 g spill</li><li>Designed and 3D-printed LiDAR, camera, and transmitter mounts for a scaled wheel-loader test platform</li><li>Troubleshot embedded control systems on a Komatsu-sponsored platform to enable experimental validation</li></ul>
+
+<h2>PROJECTS</h2>
+<h3><span>Automated Recycling Sorter (Course Project, CMU Mechatronic Design)</span><span>Jan 2026 – May 2026</span></h3>
+<ul><li>Led DFMA and full-system assembly of a 3-lane conveyor sorter, iterating structure through 6–7 design revisions</li><li>Integrated IR sensors, induction coils, a rotary encoder, and servos on an Arduino with signal filtering and encoder feedback for real-time actuation timing, reaching 96% accuracy and 3× throughput across 3 lanes</li><li>Ran weighted trade studies across sensing, classification, anti-jam, and sorting concepts to select the design</li><li>Built a real-time Processing (Java) dashboard and delivered the system at $642.69 against a $1,000 budget</li></ul>
+<h3><span>NASA RASC-AL Design Competition</span><span>Aug 2024 – Jul 2025</span></h3>
+<div class="sub"><span>Overall Team Lead, Structures Sub-Team Lead</span><span>Blacksburg, VA</span></div>
+<ul><li>Led a 14-member team to Best in Theme and 2nd Overall at the 2025 NASA RASC-AL Forum; AIAA author</li><li>Led structural design of a 50+ part hexapod robot CAD model, performing FEA and tolerance stack-up analysis</li><li>Developed and validated a regolith-minimizing end effector for a NASA contractor for future mission adoption</li><li>Quantified regolith kick-up with MATLAB backlighting image analysis to compare and refine foot designs</li></ul>
+</article>
+
+</main>
+<footer class="footer" id="contact">
+<div><div class="big">Let's build something.</div><div class="dim">Pittsburgh, PA · Open to relocating anywhere in the U.S.</div></div>
+<ul><li><a href="mailto:aadip@andrew.cmu.edu">aadip@andrew.cmu.edu</a></li><li><a href="https://www.linkedin.com/in/aadi-patel-cmu/">LinkedIn</a></li><li><a href="assets/Resume_AadiPatel.pdf">Resume (PDF)</a></li></ul>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Wheel Loader Controls — Aadi Patel</title>
+<meta name="description" content="Case study: simulation testbed and controls for autonomous wheel loader dumping, with 36% lower peak tracking error and zero spill.">
+<meta property="og:title" content="Autonomous Wheel Loader Controls — Aadi Patel">
+<meta property="og:description" content="Case study: simulation testbed and controls for autonomous wheel loader dumping, with 36% lower peak tracking error and zero spill.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="../index.html">AADI PATEL</a>
+<ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#projects" aria-current="page">Projects</a></li><li><a href="../resume.html">Resume</a></li><li><a href="#contact">Contact</a></li><li><a class="btn btn-mono" href="../assets/Resume_AadiPatel.pdf" download>DOWNLOAD RESUME</a></li></ul>
+</nav>
+</header>
+<main id="main">
+<div class="crumb"><a href="../index.html#projects">Projects</a> / Autonomous Wheel Loader Controls</div>
+<div class="cs-head"><div class="label">Project 04 · Controls &amp; robot learning · Research</div><h1>Autonomous Wheel Loader Controls</h1><p class="lede">Komatsu-sponsored research teaching heavy equipment to load and dump material on its own, with tighter motion control and no spilled payload.</p></div>
+<div class="facts"><div><div class="k">ROLE</div><div class="v">Graduate Research Assistant</div></div><div><div class="k">LAB</div><div class="v">CERLAB, Carnegie Mellon · Komatsu-sponsored</div></div><div><div class="k">TIMELINE</div><div class="v">Aug 2025 – present</div></div><div><div class="k">TOOLS</div><div class="v">Python, C/C++, NVIDIA Isaac Lab, Stable-Baselines3, PID, 3D printing</div></div></div>
+<figure class="cs-hero"><video class="" src="../assets/video/loader-dump.mp4" poster="../assets/img/loader-dump-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simulated wheel loader dumping material into a bin"></video><figcaption>FIG. 1 — Simulated wheel loader dump cycle in NVIDIA Isaac Sim. The spill around the bin is the problem this work targets.</figcaption></figure><section class="cs"><div class="cs-side"><div class="num">01</div><h2>Introduction</h2></div><div class="cs-main">
+<p>Wheel loaders move earth and material at construction and mining sites. Automating their load-carry-dump cycle could keep operators out of hazardous environments and keep sites productive when skilled operators are hard to find. Automation only pays off if it is precise, though: a bucket that swings off its path or spills on the way to the bin wastes material and creates cleanup and safety problems.</p>
+<p><strong>Objective:</strong> build controls that move the bucket along a planned dumping trajectory accurately and deliver the full payload with no spill, first in simulation, then on a physical scaled model.</p>
+<div class="callout"><div class="label">My role</div><ul><li>Overhauled and unified the arm control software and its trajectory tracking</li><li>Built the simulation testbed: reference trajectories, force-sensing bed, payload accounting, and regression tests</li><li>Developed reward features for reinforcement learning</li><li>Designing the sensor hardware for physical experiments</li></ul></div></div></section><section class="cs"><div class="cs-side"><div class="num">02</div><h2>Methods</h2></div><div class="cs-main">
+<h3>A simulated dumping testbed</h3>
+<p>I built the testbed in NVIDIA Isaac Lab around a six-joint Lite6 robot arm, using three of its joints to model the loader's planar dumping motion. Each run follows a full cycle: load hold, carry, move over the bin, place, and settle.</p>
+<h3>Planned trajectories and closed-loop tracking</h3>
+<p>The reference motion has three parts: a positional path (a cubic Bézier curve with four control points), a prescribed bucket pitch, and timing. I tuned closed-loop PID feedback to track it, then coordinated position and velocity commands to cut the wrist joint's tracking error.</p>
+<h3>Measuring where the material lands</h3>
+<p>A 4 × 4 grid of force-sensing cells (a "forcebed") lines the receiving bin and logs three-axis forces from all 16 cells at 120 Hz. I calibrated it with known loads and used its readings as metrics for reward shaping, alongside five custom observation features for training PPO and other deep reinforcement learning agents in Stable-Baselines3.</p>
+<div class="figs "><figure><img class="" src="../assets/img/loader-testbed.jpg" alt="Lite6 robot arm dumping material into a receiving bin in simulation" loading="lazy"><figcaption>FIG. 2 — Lite6 testbed dumping into the receiving bin.</figcaption></figure><figure><img class="natural" src="../assets/img/loader-forcebed.png" alt="Forcebed pipeline from simulated dump to logged forces to a mass map" loading="lazy"><figcaption>FIG. 3 — Forcebed pipeline: dump, log cell forces, build a mass map.</figcaption></figure></div>
+<h3>Fixing the bucket, then locking it in</h3>
+<p>Early dumps failed because material caught on the bucket lip, so I cut the lip height from 12 mm to 3 mm, which let the payload release cleanly. Five automated regression tests now check the reference trajectory, loader mapping, calibration, derivatives, and rejection cases on every change.</p>
+<h3>Moving to hardware</h3>
+<p>For physical validation, I am designing and 3D-printing mounts (blue) that attach sensors, the main PCB, batteries, and control electronics to a scaled RC wheel loader. The physical experiments will run on ROS 2.</p>
+<div class="figs tall"><figure><img class="" src="../assets/img/loader-physical.jpg" alt="Scaled RC wheel loader fitted with blue 3D-printed mounts" loading="lazy"><figcaption>FIG. 4 — Scaled loader with my mounts.</figcaption></figure><figure><img class="" src="../assets/img/loader-mounts.jpg" alt="Close-up of blue 3D-printed sensor mounts on the loader arm" loading="lazy"><figcaption>FIG. 5 — Sensor mounts on the lift arm.</figcaption></figure><figure><img class="" src="../assets/img/loader-mount-cad.jpg" alt="CAD of the electronics and control-system mounting assembly" loading="lazy"><figcaption>FIG. 6 — Electronics mounting assembly (CAD).</figcaption></figure></div>
+</div></section><section class="cs"><div class="cs-side"><div class="num">03</div><h2>Results</h2></div><div class="cs-main">
+<p>All results below come from simulation.</p>
+<div class="tablewrap"><table class="results"><thead><tr><th>RESULT</th><th>VALUE</th><th>WHAT IT MEANS</th></tr></thead><tbody><tr><td>Peak wrist tracking error</td><td><strong>22.30° → 14.26°</strong> (about 36% lower)</td><td>Coordinating position and velocity commands keeps the bucket much closer to its planned path</td></tr><tr><td>Complete payload release</td><td><strong>3 of 3</strong> trials; 18 of 18 cubes deposited</td><td>Every trial emptied the bucket fully after the lip redesign</td></tr><tr><td>Spill and carryback</td><td><strong>0 g</strong> in every trial</td><td>No material fell outside the bin or stayed in the bucket</td></tr><tr><td>Reference path fit</td><td><strong>0.139 mm</strong> RMS residual</td><td>The Bézier reference reproduces the recorded dumping path almost exactly</td></tr><tr><td>Safety clearance</td><td><strong>≥ 50 mm</strong> from obstacles</td><td>Held in every accepted unloaded run, including reset</td></tr><tr><td>Force sensing</td><td><strong>16 cells × 3 axes at 120 Hz</strong></td><td>5,760 force readings per simulated second for analysis and reward shaping</td></tr></tbody></table></div>
+<p>The three dump trials used the same starting conditions and payload, so they show the controller is repeatable, not yet that it handles every material. The path-fit figure measures how well the reference curve matches the recorded path, not hardware accuracy.</p>
+</div></section><section class="cs"><div class="cs-side"><div class="num">04</div><h2>Discussion</h2></div><div class="cs-main">
+<p>The testbed now gives the team a measurable, repeatable dump cycle: tighter tracking, full payload release, and no spill under baseline conditions. The biggest remaining challenge is sim-to-real transfer: a controller that dumps cleanly against simulated material must still work on a physical machine with sensor noise and model error.</p>
+<p>Next steps:</p>
+<ul>
+<li>Vary materials and starting conditions to test robustness beyond the baseline.</li>
+<li>Fix floor penetration in loaded forcebed runs so the bed can validate real dumps.</li>
+<li>Train and compare PPO and SAC policies against the tuned baseline.</li>
+<li>Move the controllers to ROS 2 and run physical experiments.</li>
+</ul>
+<div class="callout"><div class="label">Skills demonstrated</div><ul><li>Closed-loop PID control, trajectory generation, and tracking diagnostics</li><li>Robotics simulation in NVIDIA Isaac Lab; Python and C/C++</li><li>Sensor design, calibration, and data analysis (16-cell force grid at 120 Hz)</li><li>Mechanical design iteration and automated regression testing</li></ul></div></div></section><nav class="pager" aria-label="More projects"><a href="recycling-sorter.html"><div class="k">← PREVIOUS</div><div class="t">Automated Recycling Sorter</div></a></nav>
+</main>
+<footer class="footer" id="contact">
+<div><div class="big">Let's build something.</div><div class="dim">Pittsburgh, PA · Open to relocating anywhere in the U.S.</div></div>
+<ul><li><a href="mailto:aadip@andrew.cmu.edu">aadip@andrew.cmu.edu</a></li><li><a href="https://www.linkedin.com/in/aadi-patel-cmu/">LinkedIn</a></li><li><a href="../assets/Resume_AadiPatel.pdf">Resume (PDF)</a></li></ul>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular Classroom Robot — Aadi Patel</title>
+<meta name="description" content="Case study: redesigning a K-12 robotics kit used in 190+ countries into a modular, LEGO Technic-compatible, 3D-printable system.">
+<meta property="og:title" content="Modular Classroom Robot — Aadi Patel">
+<meta property="og:description" content="Case study: redesigning a K-12 robotics kit used in 190+ countries into a modular, LEGO Technic-compatible, 3D-printable system.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="../index.html">AADI PATEL</a>
+<ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#projects" aria-current="page">Projects</a></li><li><a href="../resume.html">Resume</a></li><li><a href="#contact">Contact</a></li><li><a class="btn btn-mono" href="../assets/Resume_AadiPatel.pdf" download>DOWNLOAD RESUME</a></li></ul>
+</nav>
+</header>
+<main id="main">
+<div class="crumb"><a href="../index.html#projects">Projects</a> / Modular Classroom Robot</div>
+<div class="cs-head"><div class="label">Project 02 · Product design · Internship</div><h1>Modular Classroom Robot</h1><p class="lede">A K-12 robotics kit used in more than 190 countries, redesigned so schools can print LEGO Technic-compatible robots on the cheapest 3D printers they own.</p></div>
+<div class="facts"><div><div class="k">ROLE</div><div class="v">Mechanical Engineering Intern &amp; Design Lead</div></div><div><div class="k">ORGANIZATION</div><div class="v">Cornell Systems Engineering Lab</div></div><div><div class="k">TIMELINE</div><div class="v">May – Aug 2026</div></div><div><div class="k">TOOLS</div><div class="v">SolidWorks, Inventor, Fusion 360, Onshape, CATIA, FDM printing</div></div></div>
+<figure class="cs-hero"><img class="" src="../assets/img/xrp-hero.jpg" alt="Aadi working with an XRP robot and LEGO Technic arm" loading="lazy"><figcaption>FIG. 1 — Working with an XRP robot and LEGO Technic arm at the Cornell Systems Engineering Lab.</figcaption></figure><section class="cs"><div class="cs-side"><div class="num">01</div><h2>Introduction</h2></div><div class="cs-main">
+<p>The Experiential Robotics Platform (XRP) is a low-cost robot kit that teaches engineering to K-12 students in more than 190 countries. Its users kept asking for one change: compatibility with LEGO Technic, the building system many classrooms already own. That request grew more urgent when LEGO's Spike Prime kit left the market, leaving schools without an affordable, buildable robotics platform.</p>
+<p><strong>Objective:</strong> redesign the XRP hardware so it connects natively to LEGO Technic while staying cheap enough for educators to 3D-print themselves.</p>
+<div class="callout"><div class="label">My role</div><ul><li>Owned the mechanical design of the new system as Design Lead, under Dr. David Schneider</li><li>Designed all ~15 housings, mounts, and adapters in CAD and set their tolerances</li><li>Ran the print farm, built the test kits, and supported them on-site during user testing</li><li>Represented the design in partner-company reviews and presentations</li></ul></div></div></section><section class="cs"><div class="cs-side"><div class="num">02</div><h2>Design</h2></div><div class="cs-main">
+<h3>A chassis-less architecture</h3>
+<p>The original XRP bolts everything to one printed chassis, which takes about 16.5 hours to print and must be reprinted whole if any part breaks. I replaced it with a chassis-less modular system: every component gets its own casing, and the casings connect to each other and to LEGO Technic in multiple configurations.</p>
+<h3>Roughly 15 purpose-built parts</h3>
+<p>The system includes DC motor housings, sensor mounts, a board mount, a battery pack holder, and a servo casing. Because LEGO Technic and the existing XRP standard are not natively compatible, I also designed adapters that bridge the two around their fixed interface geometry.</p>
+<div class="figs "><figure><img class="" src="../assets/img/xrp-assembled.jpg" alt="Assembled modular robot render" loading="lazy"><figcaption>FIG. 2 — Assembled modular robot.</figcaption></figure><figure><img class="" src="../assets/img/xrp-modules.jpg" alt="Two drive modules and the board housing shown separately" loading="lazy"><figcaption>FIG. 3 — Independent modules: two drive units and the board housing.</figcaption></figure></div>
+<h3>Designed for students, and for cheap printers</h3>
+<ul>
+<li><strong>Motor housing:</strong> an early one-piece housing pinched the DC motor and cost it torque, so I split it into three parts that clamp without squeezing.</li>
+<li><strong>Servo casing:</strong> a built-in mechanical stopper keeps a student who over-rotates the servo horn from stripping the internal gears.</li>
+<li><strong>Design for additive manufacturing:</strong> every part prints on low-cost FDM printers with minimal or no support material.</li>
+</ul>
+<div class="figs "><figure><img class="" src="../assets/img/xrp-motor-housing.jpg" alt="Drive module with DC motor housing and wheel" loading="lazy"><figcaption>FIG. 4 — Drive module: DC motor housing and wheel.</figcaption></figure><figure><img class="" src="../assets/img/xrp-technic.jpg" alt="Modules mounted inside a LEGO Technic frame" loading="lazy"><figcaption>FIG. 5 — Modules mounted inside a LEGO Technic frame.</figcaption></figure></div></div></section><section class="cs"><div class="cs-side"><div class="num">03</div><h2>Evaluation</h2></div><div class="cs-main">
+<p>I tested the design on three questions: does it print reliably on cheap hardware, is it faster and easier to repair, and does it survive real users?</p>
+<div class="tablewrap"><table class="results"><thead><tr><th>QUESTION</th><th>TEST</th><th>RESULT</th></tr></thead><tbody><tr><td>Prints on low-cost printers?</td><td>Printed on 5 printers across 3 models (Bambu X1C, P1P, A1), plus an Ender 3 V3 I assembled and calibrated</td><td>Dimensionally accurate on every printer, including the low-cost Ender</td></tr><tr><td>Faster and easier to repair?</td><td>Compared print time with the original chassis</td><td>16.5 h for the full chassis → 1–4 h per housing; a repair reprints only the broken part</td></tr><tr><td>Survives real users?</td><td>12 kits from my print farm used for one week by 100+ graduate students in Cornell's SYSEN 5920</td><td>Only 1 mechanical issue all week on the hardware I designed</td></tr></tbody></table></div>
+<p>During the test week I troubleshot sensor and control-board failures on-site and collected feedback on how easy the kits were to build. Many of the testers were working engineers new to XRP, which made the low mechanical failure count a strong signal that the design is robust for first-time users.</p>
+</div></section><section class="cs"><div class="cs-side"><div class="num">04</div><h2>Conclusion</h2></div><div class="cs-main">
+<p>The modular redesign met its objective: it connects to LEGO Technic, prints on inexpensive machines, cuts each print job to a few hours, and held up under a week of heavy use. It also changed what came next. A next-generation concept I led, which co-designed the electronics and mechanical hardware to shrink the robot, influenced the sizing of the newly prototyped XRP control board.</p>
+<p>The work was presented to the Smithsonian, the U.S. Congress Robotics Committee, Intel, Disney, and DEKA founder Dean Kamen. I also served as point of contact for NASA's Autonomous Robotic Construction of Lunar Surface Infrastructure (ARC-LSI) project, adapting the chassis-less casings to prototype lunar construction robots.</p>
+<div class="callout"><div class="label">Skills demonstrated</div><ul><li>Product and mechanical design in five CAD packages</li><li>Design for additive manufacturing, tolerancing, and interface design</li><li>Failure analysis and design iteration</li><li>User testing, field support, and stakeholder communication</li></ul></div></div></section><nav class="pager" aria-label="More projects"><a href="lunar-hexapod.html"><div class="k">← PREVIOUS</div><div class="t">Lunar Servicing Hexapod</div></a><a class="next" href="recycling-sorter.html"><div class="k">NEXT →</div><div class="t">Automated Recycling Sorter</div></a></nav>
+</main>
+<footer class="footer" id="contact">
+<div><div class="big">Let's build something.</div><div class="dim">Pittsburgh, PA · Open to relocating anywhere in the U.S.</div></div>
+<ul><li><a href="mailto:aadip@andrew.cmu.edu">aadip@andrew.cmu.edu</a></li><li><a href="https://www.linkedin.com/in/aadi-patel-cmu/">LinkedIn</a></li><li><a href="../assets/Resume_AadiPatel.pdf">Resume (PDF)</a></li></ul>
+</footer>
+</div>
+</body>
+</html>
